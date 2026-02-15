@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEEMA SOCIAL MEDIA | Premium Social Growth</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f2ff;
+            --neon-yellow: #f9ff00;
+            --dark-bg: #05060f;
+            --easypaisa-green: #29b463;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* PARTICLES BACKGROUND */
+        #canvas-particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #111432 0%, #05060f 100%);
+        }
+
+        /* FIRST PAGE (HERO) */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 12vw, 7.5rem);
+            color: white;
+            text-shadow: 0 0 20px var(--neon-cyan);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .start-btn {
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            background: var(--neon-yellow);
+            color: black;
+            border-radius: 50px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 0 25px var(--neon-yellow);
+            animation: pulse-btn 2s infinite;
+            margin-top: 30px;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .apps-container {
+            margin-top: 50px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .app-icon-wrapper { font-size: 2.8rem; animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .fa-instagram { color: #E1306C; } .fa-tiktok { color: #fff; } .fa-facebook { color: #1877F2; } .fa-youtube { color: #f00; }
+
+        /* SECOND PAGE (ORDER SECTION) */
+        .order-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page2-payment-header {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(41, 180, 99, 0.1);
+            border: 2px solid var(--easypaisa-green);
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            animation: glow-box 2s infinite alternate;
+        }
+
+        @keyframes glow-box {
+            from { box-shadow: 0 0 10px var(--easypaisa-green); }
+            to { box-shadow: 0 0 30px var(--easypaisa-green); }
+        }
+
+        .order-card {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 35px;
+            backdrop-filter: blur(15px);
+        }
+
+        .internal-counter {
+            margin-top: 25px;
+            background: rgba(255, 0, 127, 0.1);
+            border: 1px solid var(--neon-pink);
+            padding: 12px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .dot {
+            height: 10px; width: 10px; background-color: #ff0000;
+            border-radius: 50%; display: inline-block;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-size: 0.75rem; color: var(--neon-cyan); font-weight: bold; }
+        select, input {
+            width: 100%; padding: 15px; background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white;
+            outline: none;
+        }
+
+        .whatsapp-btn {
+            width: 100%; padding: 18px; background: #25D366; color: white;
+            border: none; border-radius: 15px; font-weight: 900; font-size: 1.1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+
+        #video-options { display: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-particles"></canvas>
+
+    <section class="hero-section">
+        <h1 class="hero-title animate__animated animate__zoomIn">CHEEMA<br>SOCIAL MEDIA</h1>
+        <p style="color: var(--neon-pink); letter-spacing: 8px; font-weight: bold; margin-top: 10px;">PREMIUM GROWTH</p>
+        <a href="#order" class="start-btn">Start Growing <i class="fas fa-rocket"></i></a>
+
+        <div class="apps-container">
+            <div class="app-icon-wrapper"><i class="fab fa-instagram"></i></div>
+            <div class="app-icon-wrapper"><i class="fab fa-tiktok"></i></div>
+            <div class="app-icon-wrapper"><i class="fab fa-facebook"></i></div>
+            <div class="app-icon-wrapper"><i class="fab fa-youtube"></i></div>
+        </div>
+    </section>
+
+    <section id="order" class="order-section">
+        
+        <div class="page2-payment-header animate__animated animate__fadeInDown">
+            <h3 style="color: var(--easypaisa-green); font-size: 0.9rem; letter-spacing: 1px;">EASYPAISA PAYMENT ONLY</h3>
+            <span style="font-size: 2.2rem; font-weight: 900; display: block;">03292231778</span>
+            <button style="background: white; border: none; padding: 5px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px;" onclick="copyNumber()">COPY NUMBER</button>
+        </div>
+
+        <div class="order-card animate__animated animate__fadeInUp">
+            <div class="input-group">
+                <label>PLATFORM</label>
+                <select id="platform">
+                    <option>Instagram</option>
+                    <option>TikTok</option>
+                    <option>Facebook</option>
+                    <option>YouTube</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>SERVICE</label>
+                <select id="service" onchange="checkService()">
+                    <option>Followers</option>
+                    <option>Likes</option>
+                    <option>Views</option>
+                    <option>Video Editing</option>
+                </select>
+            </div>
+            <div id="video-options" class="input-group">
+                <label>QUALITY</label>
+                <select id="quality">
+                    <option>1080p Full HD</option>
+                    <option>4K Ultra HD</option>
+                </select>
+            </div>
+            <div class="input-group" id="qty-box">
+                <label>QUANTITY</label>
+                <input type="number" id="qty" placeholder="Example: 5000">
+            </div>
+            <div class="input-group">
+                <label>TARGET LINK</label>
+                <input type="text" id="link" placeholder="Paste link here">
+            </div>
+            <button class="whatsapp-btn" onclick="orderNow()">
+                <i class="fab fa-whatsapp"></i> PLACE ORDER
+            </button>
+        </div>
+
+        <div class="internal-counter">
+            <span class="dot"></span>
+            <span><b id="live-count">245</b> people are browsing & ordering now</span>
+        </div>
+
+    </section>
+
+    <script>
+        // LIVE COUNTER
+        setInterval(() => {
+            const count = document.getElementById('live-count');
+            let current = parseInt(count.innerText);
+            let change = Math.floor(Math.random() * 7) - 3; 
+            count.innerText = Math.max(180, current + change);
+        }, 3000);
+
+        // PARTICLES
+        const canvas = document.getElementById('canvas-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function initCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * 0.8 - 0.4;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; if (this.y > canvas.height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 242, 255, 0.4)';
+                ctx.beginPath(); ctx.arc(this.x, this.y, 1.2, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        function createParticles() { for (let i = 0; i < 60; i++) particles.push(new Particle()); }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        initCanvas(); createParticles(); animate();
+
+        // LOGIC - UPDATED NUMBER
+        function copyNumber() {
+            navigator.clipboard.writeText("03292231778");
+            alert("✅ Number Copied!");
+        }
+        function checkService() {
+            const service = document.getElementById('service').value;
+            document.getElementById('video-options').style.display = (service === "Video Editing") ? "block" : "none";
+            document.getElementById('qty-box').style.display = (service === "Video Editing") ? "none" : "block";
+        }
+
+        // UPDATED WHATSAPP MESSAGE FORMAT & NAME
+        function orderNow() {
+            const link = document.getElementById('link').value;
+            const platform = document.getElementById('platform').value;
+            const service = document.getElementById('service').value;
+            const qty = document.getElementById('qty').value;
+            const quality = document.getElementById('quality').value;
+
+            if(!link) { alert("Please paste your link!"); return; }
+
+            let serviceDetail = (service === "Video Editing") ? quality : qty;
+
+            const text = `ASSALAMUALAIKUM ! *NEW ORDER - CHEEMA SOCIAL MEDIA*%0A` +
+                         `*Platform:* ${platform}%0A` +
+                         `*Service:* ${service} (${serviceDetail})%0A` +
+                         `*Link:* ${link}%0A` +
+                         `*Payment:* Easypaisa`;
+
+            // UPDATED WHATSAPP NUMBER
+            window.open(`https://wa.me/923292231778?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
